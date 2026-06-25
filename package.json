@@ -1,0 +1,46 @@
+{
+  "name": "whatsapp-cbmpe",
+  "version": "1.0.0",
+  "description": "Chatbot CBMPE via WhatsApp — Node.js com testes unitários",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:unit": "jest tests/unit --coverage",
+    "test:integration": "jest tests/integration",
+    "test:watch": "jest --watch",
+    "logs:anotar": "node scripts/gerar_planilha_anotacao.js",
+    "logs:metricas": "node scripts/metricas.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-mock-axios": "^4.7.3",
+    "nodemon": "^3.1.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/index.js",
+      "!src/ai/groq.js",
+      "!src/evolution/client.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 80,
+        "functions": 75,
+        "branches": 70
+      },
+      "./src/nlp/triagem.js": { "lines": 100, "functions": 100 },
+      "./src/assertions/checker.js": { "lines": 100, "functions": 100 },
+      "./src/webhook/handler.js": { "lines": 90, "functions": 100 }
+    }
+  }
+}
